@@ -1,45 +1,65 @@
 {
   "expo": {
-    "name": "spayemobile",
-    "slug": "spayemobile",
+    "name": "SPaye Mobile",
+    "slug": "spaye-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "spayemobile",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#667eea"
+    },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.spaye.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SPaye a besoin d'accéder à la caméra pour scanner les QR codes",
+        "NSPhotoLibraryUsageDescription": "SPaye a besoin d'accéder à la galerie pour partager des images",
+        "NSMicrophoneUsageDescription": "SPaye a besoin d'accéder au microphone pour les messages vocaux"
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#667eea"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.spaye.mobile",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "votre-project-id"
+      }
     },
     "plugins": [
       "expo-router",
       [
-        "expo-splash-screen",
+        "expo-camera",
         {
-          "backgroundColor": "#208AEF",
-          "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
-          }
+          "cameraPermission": "SPaye a besoin d'accéder à la caméra pour scanner les QR codes."
         }
       ],
-      "expo-sharing"
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SPaye a besoin d'accéder à votre galerie pour partager des images."
+        }
+      ]
     ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    "scheme": "spaye"
   }
 }
