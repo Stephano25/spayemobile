@@ -6,8 +6,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
-    },
-    "types": ["react-native", "expo-router"]
+    }
   },
   "include": ["src/**/*", "app/**/*"],
   "exclude": ["node_modules", "babel.config.js", "metro.config.js"]

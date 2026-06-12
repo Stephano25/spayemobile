@@ -14,13 +14,7 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.spaye.mobile",
-      "buildNumber": "1",
-      "infoPlist": {
-        "NSCameraUsageDescription": "SPaye a besoin d'accéder à la caméra pour scanner les QR codes",
-        "NSPhotoLibraryUsageDescription": "SPaye a besoin d'accéder à la galerie pour partager des images",
-        "NSMicrophoneUsageDescription": "SPaye a besoin d'accéder au microphone pour les messages vocaux"
-      }
+      "bundleIdentifier": "com.spaye.mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,22 +22,15 @@
         "backgroundColor": "#667eea"
       },
       "package": "com.spaye.mobile",
-      "versionCode": 1,
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.VIBRATE"
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "votre-project-id"
-      }
     },
     "plugins": [
       "expo-router",

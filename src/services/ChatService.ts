@@ -1,17 +1,20 @@
-// src/services/ChatService.ts
 import axios from 'axios';
-import io, { Socket } from 'socket.io-client';
 import { API_URL, SOCKET_URL } from '../config';
 import { Conversation, Message } from '../types';
 
+// Utiliser Expo Camera à la place de react-native-vision-camera
 class ChatService {
-  private socket: Socket | null = null;
+  private socket: any = null;
   private messageCallbacks: ((msg: Message) => void)[] = [];
   private typingCallbacks: ((data: {userId: string; isTyping: boolean}) => void)[] = [];
   private onlineCallbacks: ((data: {userId: string; isOnline: boolean}) => void)[] = [];
 
-  connect(token: string) {
+  async connect(token: string) {
     if (this.socket?.connected) return;
+    
+    // Importer dynamiquement socket.io-client
+    const io = (await import('socket.io-client')).default;
+    
     this.socket = io(SOCKET_URL, {
       auth: {token},
       transports: ['websocket'],
